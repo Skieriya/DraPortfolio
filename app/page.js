@@ -1,95 +1,84 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Spline from '@splinetool/react-spline/next';
+import ClientHomePage from './ClientHomePage';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    <>
+      <Spline
+        scene="https://prod.spline.design/g6Wjl8RxUzNte2ck/scene.splinecode"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          zIndex: -1,
+        }}
+      />
+      <ClientHomePage />
+      <style dangerouslySetInnerHTML={{ __html: `
+        /* Your global styles here */
+        @font-face {
+          font-family: 'CaniculeDisplay';
+          src: url('/CaniculeDisplayv0.4-Regular.Trial.ttf') format('truetype');
+          font-weight: normal;
+          font-style: normal;
+          font-display: swap;
+        }
+        html, body, #__next {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          width: 100%;
+          overflow: hidden;
+          font-family: 'CaniculeDisplay', sans-serif;
+        }
+        .projects-container {
+          position: absolute;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 10;
+          color: black;
+          font-size: 2em;
+          font-weight: bold;
+          font-family: 'CaniculeDisplay';
+          text-align: center;
+          border: 1px solid black;
+          border-radius: 30px;
+          width: 200px;
+          transition: transform 0.3s ease-in-out;
+        }
+        .projects-container:hover {
+          transform: translateX(-50%) scale(1.1);
+        }
+        .dra-image {
+          position: absolute;
+          top: 35%;
+          left: 50%;
+          transform: translate(-50%, -50%) scale(1);
+          z-index: 2;
+          max-width: 200px;
+          height: auto;
+          border-radius: 50%;
+          filter: drop-shadow(0px 0px 100px rgba(253, 101, 0, 0.5));
+          transition: transform 0.2s ease-out; /* Adjusted transition speed */
+          cursor: pointer;
+        }
+        /* New: Scale up on hover */
+        .dra-image:hover {
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+        /* New: Scale down and play song on click (mouse down) */
+        .dra-image:active {
+          transform: translate(-50%, -50%) scale(0.95);
+          filter: drop-shadow(0px 0px 50px rgba(253, 101, 0, 0.8));
+        }
+        @keyframes spin {
+          from { transform: translate(-50%, -50%) rotate(0deg); }
+          to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+      `}} />
+    </>
   );
 }
